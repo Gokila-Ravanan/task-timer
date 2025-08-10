@@ -1,0 +1,203 @@
+# GRG
+
+A beautiful, modern productivity application that seamlessly combines task management with the GRG time-management technique. Built with React, TypeScript, and Tailwind CSS.
+
+## ✨ Features
+
+### 🍅 GRG
+- **Beautiful tomato-shaped timer** with circular progress indicator
+- Customizable work (default 25min) and break (default 5min) durations
+- Automatic break transitions with optional auto-start
+- Visual and audio notifications when timers complete
+- Work/break mode switching with themed colors
+
+### ✅ Task Management
+- **Add, edit, and delete tasks** with smooth animations
+- **Drag & drop reordering** for easy task prioritization
+- **Complete tasks** with satisfying check animations
+- **Pomodoro tracking** - see how many pomodoros completed per task
+- Separate sections for active and completed tasks
+
+### 📊 Progress Dashboard
+- **Daily statistics** showing task completion rates
+- **Session tracking** for GRG completed
+- **Visual progress bars** and completion percentages
+- **At-a-glance metrics** for productivity insights
+
+### ⚙️ Customization & Settings
+- **Multiple themes**: Tomato Red, Mint Green, Midnight Dark
+- **Flexible timer durations** with easy +/- controls
+- **Behavior settings** for auto-start and notifications
+- **Persistent storage** - all data saved locally
+
+### ⌨️ Keyboard Shortcuts
+- `Space` - Start/pause timer
+- `R` - Reset timer
+- `S` - Open settings
+- `N` - Next task (when implemented)
+- `Esc` - Close modals
+
+### 📱 Responsive Design
+- **Mobile-first approach** with touch-friendly interactions
+- **Desktop optimized** layouts for larger screens
+- **Accessibility features** including keyboard navigation and screen reader support
+- **High contrast mode** support
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js 16 or higher
+- npm or yarn package manager
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd GRG
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   # or
+   yarn install
+   ```
+
+3. **Start the development server**
+   ```bash
+   npm run dev
+   # or
+   yarn dev
+   ```
+
+4. **Open your browser**
+   Navigate to `http://localhost:5173` to see the app in action!
+
+### Building for Production
+
+```bash
+npm run build
+# or
+yarn build
+```
+
+The built files will be in the `dist/` directory, ready for deployment.
+
+## 🏗️ Architecture
+
+### Project Structure
+```
+src/
+├── components/          # React components
+│   ├── Layout.tsx      # Main app layout
+│   ├── TaskList.tsx    # Task management interface  
+│   ├── TaskItem.tsx    # Individual task component
+│   ├── GRGTimer.tsx # Timer interface
+│   ├── Settings.tsx    # Settings modal
+│   └── ProgressDashboard.tsx # Statistics display
+├── context/            # React Context providers
+│   ├── TaskContext.tsx # Task state management
+│   ├── TimerContext.tsx # Timer state management
+│   └── SettingsContext.tsx # Settings state management
+├── hooks/              # Custom React hooks
+│   ├── useLocalStorage.ts # localStorage integration
+│   └── useKeyboardShortcuts.ts # Keyboard shortcuts
+├── types/              # TypeScript type definitions
+│   └── index.ts
+├── utils/              # Utility functions
+│   └── timeUtils.ts    # Time formatting utilities
+├── App.tsx            # Root application component
+├── main.tsx           # App entry point
+└── index.css          # Global styles and animations
+```
+
+### State Management
+- **Context API** for global state management
+- **useReducer** for complex state logic
+- **localStorage** for data persistence
+- **Custom hooks** for reusable logic
+
+### Styling
+- **Tailwind CSS** for utility-first styling
+- **Custom CSS** for animations and special effects
+- **CSS variables** for theme customization
+- **Responsive design** with mobile-first approach
+
+## 🎨 Design Philosophy
+
+### Visual Design
+- **Warm, motivating palette** - reds/oranges for work, greens for breaks
+- **Soft shadows and rounded corners** for a friendly, approachable feel
+- **Smooth animations** that enhance user experience without distraction
+- **Apple-level attention to detail** in micro-interactions
+
+### User Experience
+- **Progressive disclosure** - show complexity only when needed
+- **Clear visual hierarchy** using typography and spacing
+- **Intuitive interactions** that feel natural and responsive
+- **Accessibility first** - works great with keyboard, screen readers, and high contrast
+
+### Performance
+- **Optimized bundle size** with tree-shaking
+- **Efficient re-renders** using React best practices
+- **Smooth 60fps animations** with GPU acceleration
+- **Fast loading** with code splitting (when needed)
+
+## 🔧 Customization
+
+### Adding New Themes
+1. Update the `Settings` type in `src/types/index.ts`
+2. Add theme configuration in `src/context/SettingsContext.tsx`
+3. Update the themes array in `src/components/Settings.tsx`
+4. Add CSS variables in `src/index.css`
+
+### Modifying Timer Logic
+The timer logic is centralized in `src/context/TimerContext.tsx`. Key functions:
+- `startTimer()` - Begins countdown
+- `pauseTimer()` - Pauses current timer
+- `resetTimer()` - Resets to default duration
+- `switchMode()` - Changes between work/break modes
+
+### Adding New Features
+1. **Create components** in `src/components/`
+2. **Add state** to appropriate context providers
+3. **Update types** in `src/types/index.ts`
+4. **Add tests** (testing setup not included but recommended)
+
+## 🤝 Contributing
+
+1. **Fork the repository**
+2. **Create a feature branch** (`git checkout -b feature/amazing-feature`)
+3. **Commit your changes** (`git commit -m 'Add amazing feature'`)
+4. **Push to the branch** (`git push origin feature/amazing-feature`)
+5. **Open a Pull Request**
+
+### Development Guidelines
+- **Write TypeScript** - all new code should be typed
+- **Follow existing patterns** - maintain consistency with current architecture
+- **Test your changes** - ensure nothing breaks
+- **Update documentation** - keep README and comments current
+
+## 📝 License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+## 🙏 Acknowledgments
+
+- **GRG Technique** created by Gokila Ravanan
+- **React Team** for the amazing framework
+- **Tailwind CSS** for the utility-first CSS approach
+- **Lucide React** for beautiful icons
+- **Vite** for lightning-fast development
+
+## 📧 Support
+
+If you have any questions or run into issues:
+1. Check the [existing issues](../../issues)
+2. Create a [new issue](../../issues/new) with details
+3. Include steps to reproduce any bugs
+
+---
+
+**Made with ❤️ and lots of ☕ during productive GRG sessions!**
